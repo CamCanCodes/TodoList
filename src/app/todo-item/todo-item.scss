@@ -1,0 +1,76 @@
+.tdl-item{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+}
+
+.tdl-item .tdl-item-box {
+    position: relative;
+    overflow: hidden;
+    width: 15px;
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    margin: 0.5%;
+    cursor: pointer;
+    border-style: solid;
+    border-radius: 3px;
+    border-color: var(--text-color);
+    border-width: 2px;
+    background-color: transparent;
+}
+
+.tdl-item .tdl-item-box::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 100%;
+    background: #4caf50;
+    // set transparency
+    opacity: 0.1;
+    border-radius: 1px;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tdl-item .tdl-item-box.active::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.tdl-item-options{
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: flex;
+    justify-self: flex-end;
+    width: auto;
+    height: 100%;
+    gap: 3px;
+}
+
+.tdl-item-option{
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    border-style: none;
+}
+
+.option-delete{
+    background-color: rgb(243, 130, 102);
+}
+
+// .option-edit{
+// }
+
+.tdl-item-option-text{
+    margin: 7px;
+}

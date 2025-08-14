@@ -1,0 +1,78 @@
+.tdl-items-box{
+    display: flex;
+    flex-direction: column;
+}
+
+.tdl-date-header{
+    background-color: gray;
+}
+
+.tdl-date-header .text{
+    margin: 10px;
+    color: white;
+}
+
+.tdl-items-toolbar{
+    display: flex;
+    flex-direction: row;
+    position: relative;
+}
+
+.tdl-items-toolbar-left{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 5px;
+    gap: 4px;
+}
+
+.tdl-items-toolbar-right{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-self: flex-end;
+    justify-content: flex-end;
+    margin: 5px;
+    gap: 4px;
+}
+
+.tdl-add-contents{
+    flex-direction: row;
+    flex-wrap: wrap;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+
+::ng-deep .date-picker{
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-wrapper{
+    display: flex;
+    align-items: center;
+    background: var(--form-bg-color);
+    color: inherit;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+input{
+    border: none;
+    background-color: transparent;
+    color: inherit;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    font-family: inherit;
+}

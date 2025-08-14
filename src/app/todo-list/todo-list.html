@@ -1,0 +1,63 @@
+<div class="tdl-items-box">
+    <div class="tdl-items-toolbar">
+        <div class="tdl-items-toolbar-left">
+            <div class="button expand" title="Expand/collapse" (click)="expandAllClicked()">
+                @if (expandAllHeaders) {
+                    <span class="material-symbols-outlined button">collapse_all</span>
+                } @else {
+                    <span class="material-symbols-outlined button">expand_all</span>
+                }
+            </div>
+            <div class="button complete" title="Complete all" (click)="completeAllClicked()">
+                <span class="material-icons button">check</span>
+            </div>
+            <div class="button incomplete" title="Incomplete all" (click)="incompleteAllClicked()">
+                <span class="material-icons button">check_box_outline_blank</span>
+            </div>
+            <div class="tdl-add-contents">
+                @if (adding) {
+                    <div class="input-wrapper">
+                        <input #newTextInput matInput placeholder="Text" [(ngModel)]="newText" name="newText" />
+                    </div>
+                    <div class="input-wrapper">
+                        <input matInput [matDatepicker]="picker" placeholder="Date" [(ngModel)]="newDate" name="newDate"/>
+                    </div>
+                    <div class="date-picker">
+                        <mat-datepicker-toggle matIconSuffix [for]="picker">
+                        </mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </div>
+                    <div class="input-wrapper">
+                        <input matInput [matTimepicker]="timepicker" placeholder="Time" [(ngModel)]="newTime" name="newTime"/>
+                    </div>
+                    <div class="date-picker">
+                        <mat-timepicker-toggle matIconSuffix [for]="timepicker">
+                        </mat-timepicker-toggle>
+                        <mat-timepicker #timepicker></mat-timepicker>
+                    </div>
+                }
+                <div class="button add" title="Add a to-do" (click)="addClicked()">
+                    <span class="material-icons button">add</span>
+                </div>
+                @if (adding){
+                    <div class="button delete" title="Cancel adding" (click)="addCanceled()">
+                        <span class="material-icons-outlined button">cancel</span>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="tdl-items-toolbar-right">
+            <div class="button save" title="Save" (click)="saveHandler()">
+                <span class="material-icons">save</span>
+            </div>
+        </div>
+    </div>
+    @for (dateKey of groupedTodoKeys().sort(); track dateKey){
+        <div class="tdl-items-list">
+            <app-todo-date-header [todoDate]="dateKey" [todoItems]="groupedTodoItems()[dateKey]" [todoItemDeleted]="itemDeletedHandler.bind(this)" [expandAll]="expandAllHeaders"></app-todo-date-header>
+        </div>
+    } @empty {
+        <div>None</div>
+    }
+    <app-display-message [message]="message()" [isError]="messageError()"></app-display-message>
+</div>

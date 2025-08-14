@@ -1,0 +1,11 @@
+<div class="modal-overlay">
+  <div class="modal-window">
+    <div class="modal-header-bar">
+      <span class="modal-header-text">{{headerText()}}</span>
+      <div class="modal-header-bar-right">
+        <button class="modal-close" (click)="closeClicked()" title="Close">&times;</button>
+      </div>
+    </div>
+    <ng-content></ng-content>
+  </div>
+</div>

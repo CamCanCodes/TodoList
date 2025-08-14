@@ -1,0 +1,22 @@
+.tdl-date-header{
+    background-color: var(--section-color);
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+}
+
+.tdl-date-header .text{
+    margin: 10px;
+}
+
+.tdl-items-item-content{
+    margin: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.inline-button{
+    justify-content: center;
+    align-content: center;
+}

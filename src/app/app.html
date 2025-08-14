@@ -1,0 +1,27 @@
+<main class="main">
+  <header class="tdl-header">
+    <div class="tdl-header-left">
+      <div class="tdl-header-text">
+        To-Do List
+      </div>
+    </div>
+    <div class="tdl-header-right">
+      <button class="tdl-header-button dark" title="Toggle dark mode" (click)="toggleDarkMode()">
+        <span class="material-icons">dark_mode</span>
+      </button>
+      <button class="tdl-header-button" title="Show information" (click)="showInfoClickedHandler()">
+        <span class="material-icons">info</span>
+      </button>
+    </div>
+  </header>
+  <body>
+    <div class="tdl-box">
+      <app-todo-list></app-todo-list>
+    </div>
+    @if(showInfo()){
+      <app-info-window (closed)="showInfo.set(false)"></app-info-window>
+    }
+  </body>
+</main>
+
+<router-outlet />

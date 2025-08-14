@@ -1,0 +1,24 @@
+<app-modal-window [headerText]="headerText()" [text]="text()" (closed)="closedHandler()">
+    <div class="modal-text">
+        <span>This Todo List app allows you to create and save todo lists with ease!</span>
+        <br />
+        <div class="modal-button-info">
+            <div class="modal-button-info-single">
+                <div class="material-icons button">save</div>
+                Save the existing list to cookies.
+            </div>
+        </div>
+        <div class="modal-button-info">
+            <div class="modal-button-info-single">
+                <span class="material-symbols-outlined button">expand_all</span>
+                Expand the list to show all items.
+            </div>
+        </div>
+        <div class="modal-button-info">
+            <div class="modal-button-info-single">
+                <span class="material-symbols-outlined button">collapse_all</span>
+                Collapse the list to hide all items.
+            </div>
+        </div>
+    </div>
+</app-modal-window>

@@ -1,0 +1,22 @@
+<div>
+    <div class="tdl-date-header" [class.expanded]="isExpanded" (click)="expanded()">
+        <span class="material-symbols-outlined inline-button">
+            @if (isExpanded) {
+                expand_less
+            } @else {
+                expand_more
+            }
+        </span>
+        <a class="text">
+        <!-- {{getDate()}} -->
+            {{todoDate()}}
+        </a>
+    </div>
+    <div class="tdl-items-item-content">
+        @if(isExpanded){
+            @for(todoItem of sortedTodoItems(); track todoItem.id){
+                <app-todo-item [todoItem]="todoItem" [itemDeleted]="itemDeletedHandler.bind(this)"></app-todo-item>
+            }
+        }
+    </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="tdl-item">
+    <div class="material-icons tdl-item-box" [class.active]="todoItem().completed" (click)="toggleCompleted()">
+        @if(todoItem().completed){
+        check
+        }
+      </div>
+      <div class="tdl-item-text" [class.editing]="isEditing">
+        <span class="tdl-item-date">{{todoItem().date.toLocaleTimeString()}} - </span>
+        @if(isEditing){
+            <input #editInput matInput [(ngModel)]="todoItem().name" (keydown)="editOptionKeyDownHandler($event)"/>
+        } @else {
+            {{todoItem().name}}
+        }
+      </div>
+    <div class="tdl-item-options">
+        <button class="tdl-item-option option-edit" (click)="editClicked()">
+            <span class="tdl-item-option-text">
+                @if(isEditing){
+                    Save
+                } @else {
+                    Edit
+                }
+            </span>
+        </button>
+        <button class="tdl-item-option option-delete" (click)="deleteClicked()">
+            <span class="tdl-item-option-text">Delete</span>
+        </button>
+    </div>
+</div>
